@@ -93,7 +93,6 @@ const en = {
 
 export type Dict = typeof en;
 
-// DRAFT PERSIAN COPY: for the site owner to review before publishing.
 const fa: Dict = {
   dir: 'rtl',
   name: 'محمدسجاد عبداللهی',
