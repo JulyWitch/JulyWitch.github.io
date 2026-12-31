@@ -33,7 +33,7 @@ If you are using VS Code you probably already have installed common extensions l
 This is a helpful extension that lets you see the Git history in a fancy way. Git’s desktop app already
 has this feature but you will need an extension to use it in VS Code.
 
-All you need to do is to [install it](https://marketplace.visualstudio.com/items?itemName=mhutchie.git-graph) and then navigate to a git project and click on Git Graph text on the bottom bar of the VS Code.
+All you need to do is to [install Git Graph](https://marketplace.visualstudio.com/items?itemName=mhutchie.git-graph) and then navigate to a git project and click on Git Graph text on the bottom bar of the VS Code.
 
 
 Here you can see the Git Graph of Flutter repo (Blue line is the main branch)
@@ -44,7 +44,7 @@ Here you can see the Git Graph of Flutter repo (Blue line is the main branch)
 I personally love this one, It translates raw texts in VS Code using a simple, fast, and free API.
 
 
-After [installing it](https://marketplace.visualstudio.com/items?itemName=funkyremi.vscode-google-translate), Go to a file and select a text, Then open the command palette and type translate,
+After [installing the extension](https://marketplace.visualstudio.com/items?itemName=funkyremi.vscode-google-translate), Go to a file and select a text, Then open the command palette and type translate,
 Select `Transalte selection(s)` and select the target language.
 
 It will help you when you are using a foreign API, Or when you want a simple translation for your app.
@@ -53,7 +53,7 @@ It will help you when you are using a foreign API, Or when you want a simple tra
 
 This one is actually a work time tracking extension and it tracks your coding time,
 You need to register on [WakaTime](https://wakatime.com/) and then [install the extension](https://wakatime.com/vs-code) on VS Code.
-After providing the API Key from its website, It will start working and sends data to your dashboard](https://wakatime.com/dashboard)
+After providing the API Key from its website, It will start working and sends data to your [dashboard](https://wakatime.com/dashboard)
 
 
 {{< figure src="/images/posts/vscode-plugins/wakatime.png" title="WakaTime" >}}

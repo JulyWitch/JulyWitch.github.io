@@ -8,6 +8,8 @@ import { rehypeExternalLinks, rehypeImages, remarkFigure } from './src/lib/markd
 export default defineConfig({
   site: 'https://sajadabdollahi.ir',
   redirects,
+  // The CSS is small: inlined, the first paint does not wait for two more requests.
+  build: { inlineStylesheets: 'always' },
   markdown: {
     // smartypants off: Post text is shown exactly as written.
     processor: unified({ remarkPlugins: [remarkFigure], rehypePlugins: [rehypeImages, rehypeExternalLinks], smartypants: false }),
