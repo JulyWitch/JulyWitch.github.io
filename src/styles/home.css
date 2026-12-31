@@ -88,8 +88,11 @@
   .card:hover { transform: translateY(-3px); }
   .hero__text, .term { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   .term { animation-delay: 0.12s; }
+  /* The text only slides: fading it in from nothing delays the Largest Contentful Paint. */
+  .hero__text { animation-name: slide; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+@keyframes slide { from { transform: translateY(20px); } }
 
 @media (max-width: 900px) {
   .hero__grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
