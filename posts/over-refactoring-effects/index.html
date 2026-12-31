@@ -2,7 +2,7 @@
   try {
     if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
   } catch {}
-</script><title>The Over-Refactoring Trap: When to Refactor and When to Stop | Sajad Abdollahi</title><meta name="description" content="Disclaimer: This post is based on my personal opinions and experiences, and I might be wrong. Your perspective or experience might differ, and I’m open to "><link rel="canonical" href="https://sajadabdollahi.ir/posts/over-refactoring-effects/"><link rel="alternate" type="application/rss+xml" title="Sajad Abdollahi: Blog" href="/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="The Over-Refactoring Trap: When to Refactor and When to Stop | Sajad Abdollahi"><meta property="og:description" content="Disclaimer: This post is based on my personal opinions and experiences, and I might be wrong. Your perspective or experience might differ, and I’m open to "><meta property="og:url" content="https://sajadabdollahi.ir/posts/over-refactoring-effects/"><meta property="og:image" content="https://sajadabdollahi.ir/images/refactor-yes-but.png"><meta property="og:site_name" content="Sajad Abdollahi"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The Over-Refactoring Trap: When to Refactor and When to Stop | Sajad Abdollahi"><meta name="twitter:description" content="Disclaimer: This post is based on my personal opinions and experiences, and I might be wrong. Your perspective or experience might differ, and I’m open to "><meta name="twitter:image" content="https://sajadabdollahi.ir/images/refactor-yes-but.png"><link rel="icon" href="/icons/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png"><link rel="apple-touch-icon" href="/icons/apple-icon.png"><meta name="theme-color" content="#090b10"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The Over-Refactoring Trap: When to Refactor and When to Stop","datePublished":"2025-01-25T17:00:00.000Z","inLanguage":"en","author":{"@type":"Person","name":"Sajad Abdollahi","url":"https://sajadabdollahi.ir/"},"url":"https://sajadabdollahi.ir/posts/over-refactoring-effects/"}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-YJFPSE4ZX5"></script><script>(function(){const GA_ID = "G-YJFPSE4ZX5";
+</script><title>The Over-Refactoring Trap: When to Refactor and When to Stop</title><meta name="description" content="Disclaimer: This post is based on my personal opinions and experiences, and I might be wrong. Your perspective or experience might differ, and I’m open to "><link rel="canonical" href="https://sajadabdollahi.ir/posts/over-refactoring-effects/"><link rel="alternate" type="application/rss+xml" title="Sajad Abdollahi: Blog" href="/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="The Over-Refactoring Trap: When to Refactor and When to Stop"><meta property="og:description" content="Disclaimer: This post is based on my personal opinions and experiences, and I might be wrong. Your perspective or experience might differ, and I’m open to "><meta property="og:url" content="https://sajadabdollahi.ir/posts/over-refactoring-effects/"><meta property="og:image" content="https://sajadabdollahi.ir/images/refactor-yes-but.png"><meta property="og:site_name" content="Sajad Abdollahi"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The Over-Refactoring Trap: When to Refactor and When to Stop"><meta name="twitter:description" content="Disclaimer: This post is based on my personal opinions and experiences, and I might be wrong. Your perspective or experience might differ, and I’m open to "><meta name="twitter:image" content="https://sajadabdollahi.ir/images/refactor-yes-but.png"><link rel="icon" href="/icons/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png"><link rel="apple-touch-icon" href="/icons/apple-icon.png"><meta name="theme-color" content="#090b10"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The Over-Refactoring Trap: When to Refactor and When to Stop","description":"Disclaimer: This post is based on my personal opinions and experiences, and I might be wrong. Your perspective or experience might differ, and I’m open to ","image":"https://sajadabdollahi.ir/images/refactor-yes-but.png","mainEntityOfPage":"https://sajadabdollahi.ir/posts/over-refactoring-effects/","datePublished":"2025-01-25T17:00:00.000Z","inLanguage":"en","author":{"@type":"Person","name":"Sajad Abdollahi","url":"https://sajadabdollahi.ir/"},"url":"https://sajadabdollahi.ir/posts/over-refactoring-effects/"}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-YJFPSE4ZX5"></script><script>(function(){const GA_ID = "G-YJFPSE4ZX5";
 
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
@@ -18,7 +18,7 @@ I was obsessed with DRY principle and created countless reusable code blocks, al
 <blockquote>
 <p>Too much refactoring doesn't make the code cleaner, It just makes it harder, hard to navigate, hard to change and hard to understand.</p>
 </blockquote>
-<h3 id="the-consequences">The Consequences</h3>
+<h2 id="the-consequences">The Consequences</h2>
 <p>A few weeks later, the consequences hit hard. A tester reported a bug in phone number input of login page,
 I was confident in my "clean" codebase, I jumped in, fixed the bug in my reusable <code>PhoneNumberInput</code> component,
 tested the login page, and pushed the update.</p>
@@ -37,12 +37,12 @@ ant there was no time for breaking countless reusable but complicated and error 
 <p>Funny how it gets you into an infinite loop of debugging and fixing. The tasks that were meant to take half an hour now take a full day.</p>
 <p>The actual problem wasn’t how I wrote the <code>PhoneNumberInput</code> or how I abstracted it. The problem was its very existence.
 I refactored the wrong component.</p>
-<h3 id="the-reality-of-abstractions">The Reality of Abstractions</h3>
+<h2 id="the-reality-of-abstractions">The Reality of Abstractions</h2>
 <p>At the start of a product, everything is easy, and Our abstractions seem logical and elegant. <strong>Everything Makes Sense</strong>.</p>
 <p>But as the business grows, things change.</p>
 <p>PM, testers, and client feedback start shaping the product,
 pushing it beyond the limits you unintentionally set with your refactoring.</p>
-<h3 id="the-illusional-feeling">The Illusional Feeling</h3>
+<h2 id="the-illusional-feeling">The Illusional Feeling</h2>
 <p>Refactoring feels good, Over-Refactoring feels even better,
 In those days, I kept telling myself "Oh, I'm improving the Code",
 but each bug, each edge case, and each feedback was ruining my abstractions
@@ -51,7 +51,7 @@ and making the underlying code complex.</p>
 using the known components and refactoring wisely, new members can join the team
 and start working quickly, but with over-refactored components,
 They face a steep learning curve.</p>
-<h3 id="wrapping-it-up">Wrapping It Up</h3>
+<h2 id="wrapping-it-up">Wrapping It Up</h2>
 <p>Hard truths I learned:</p>
 <ul>
 <li>Abstraction you make are perfect at the start but will be complex as the product grows</li>
@@ -62,15 +62,15 @@ need to check multiple functionalities when you make a simple change in one.</li
 <li>Too much refactoring doesn't make the code cleaner, It just makes it "look" clean</li>
 </ul>
 <p><strong>Surface Beauty, But Hidden Chaos</strong>.</p>
-<p><img src="/images/refactor-yes-but.png" alt="YesBut"></p>
-<h3 id="where-to-refactor">Where to refactor</h3>
+<p><img src="/images/refactor-yes-but.png" alt="YesBut" loading="lazy" decoding="async" width="1440" height="1024"></p>
+<h2 id="where-to-refactor">Where to refactor</h2>
 <p>My rules for refactoring are pretty simple</p>
 <ul>
 <li>The code block is repeated enough</li>
 <li>The code block and what it does is atomic</li>
 <li>It is a well defined task</li>
 </ul>
-<h3 id="when-to-stop">When to stop</h3>
+<h2 id="when-to-stop">When to stop</h2>
 <ul>
 <li><strong>"Oh I'm improving the Code":</strong> Refactoring makes us developers feel productive,
 Now your duty is to find out if this refactoring is gonna add user value or is it just the "Programmer Ego" telling you to do this.</li>

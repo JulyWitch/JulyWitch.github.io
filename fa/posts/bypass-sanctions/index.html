@@ -2,7 +2,7 @@
   try {
     if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
   } catch {}
-</script><title>آموزش راه‌اندازی سرویس DNS تحریم شکن مشابه شکن | محمدسجاد عبداللهی</title><meta name="description" content="آموزش راه‌اندازی سرویس تحریم شکن اختصاصی"><link rel="canonical" href="https://sajadabdollahi.ir/fa/posts/bypass-sanctions/"><link rel="alternate" type="application/rss+xml" title="محمدسجاد عبداللهی: بلاگ" href="/fa/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="آموزش راه‌اندازی سرویس DNS تحریم شکن مشابه شکن | محمدسجاد عبداللهی"><meta property="og:description" content="آموزش راه‌اندازی سرویس تحریم شکن اختصاصی"><meta property="og:url" content="https://sajadabdollahi.ir/fa/posts/bypass-sanctions/"><meta property="og:image" content="https://sajadabdollahi.ir/og.png"><meta property="og:site_name" content="محمدسجاد عبداللهی"><meta property="og:locale" content="fa_IR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="آموزش راه‌اندازی سرویس DNS تحریم شکن مشابه شکن | محمدسجاد عبداللهی"><meta name="twitter:description" content="آموزش راه‌اندازی سرویس تحریم شکن اختصاصی"><meta name="twitter:image" content="https://sajadabdollahi.ir/og.png"><link rel="icon" href="/icons/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png"><link rel="apple-touch-icon" href="/icons/apple-icon.png"><meta name="theme-color" content="#090b10"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"آموزش راه‌اندازی سرویس DNS تحریم شکن مشابه شکن","datePublished":"2024-09-14T19:00:00.000Z","inLanguage":"fa","author":{"@type":"Person","name":"محمدسجاد عبداللهی","url":"https://sajadabdollahi.ir/fa/"},"url":"https://sajadabdollahi.ir/fa/posts/bypass-sanctions/"}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-YJFPSE4ZX5"></script><script>(function(){const GA_ID = "G-YJFPSE4ZX5";
+</script><title>آموزش راه‌اندازی سرویس DNS تحریم شکن مشابه شکن</title><meta name="description" content="آموزش قدم‌به‌قدم راه‌اندازی سرویس DNS تحریم‌شکن شخصی مشابه شکن روی سرور مجازی خارج از ایران با Docker."><link rel="canonical" href="https://sajadabdollahi.ir/fa/posts/bypass-sanctions/"><link rel="alternate" type="application/rss+xml" title="محمدسجاد عبداللهی: بلاگ" href="/fa/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="آموزش راه‌اندازی سرویس DNS تحریم شکن مشابه شکن"><meta property="og:description" content="آموزش قدم‌به‌قدم راه‌اندازی سرویس DNS تحریم‌شکن شخصی مشابه شکن روی سرور مجازی خارج از ایران با Docker."><meta property="og:url" content="https://sajadabdollahi.ir/fa/posts/bypass-sanctions/"><meta property="og:image" content="https://sajadabdollahi.ir/og.png"><meta property="og:site_name" content="محمدسجاد عبداللهی"><meta property="og:locale" content="fa_IR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="آموزش راه‌اندازی سرویس DNS تحریم شکن مشابه شکن"><meta name="twitter:description" content="آموزش قدم‌به‌قدم راه‌اندازی سرویس DNS تحریم‌شکن شخصی مشابه شکن روی سرور مجازی خارج از ایران با Docker."><meta name="twitter:image" content="https://sajadabdollahi.ir/og.png"><link rel="icon" href="/icons/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png"><link rel="apple-touch-icon" href="/icons/apple-icon.png"><meta name="theme-color" content="#090b10"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"آموزش راه‌اندازی سرویس DNS تحریم شکن مشابه شکن","description":"آموزش قدم‌به‌قدم راه‌اندازی سرویس DNS تحریم‌شکن شخصی مشابه شکن روی سرور مجازی خارج از ایران با Docker.","image":"https://sajadabdollahi.ir/og.png","mainEntityOfPage":"https://sajadabdollahi.ir/fa/posts/bypass-sanctions/","datePublished":"2024-09-14T19:00:00.000Z","inLanguage":"fa","author":{"@type":"Person","name":"محمدسجاد عبداللهی","url":"https://sajadabdollahi.ir/fa/"},"url":"https://sajadabdollahi.ir/fa/posts/bypass-sanctions/"}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-YJFPSE4ZX5"></script><script>(function(){const GA_ID = "G-YJFPSE4ZX5";
 
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
@@ -15,19 +15,19 @@
 <blockquote>
 <p>Something you put more effort on it than you save</p>
 </blockquote>
-<h3 id="چی-نیاز-داریم">چی نیاز داریم؟</h3>
+<h2 id="چی-نیاز-داریم">چی نیاز داریم؟</h2>
 <p>یه سرور مجازی خارج از ایران که حداقل ۵۱۲ مگابایت رم داشته باشه و ۲ یا ۳ گیگ حافظه</p>
-<h3 id="آموزش-راهاندازی">آموزش راه‌اندازی</h3>
+<h2 id="آموزش-راهاندازی">آموزش راه‌اندازی</h2>
 <p>آموزش به ۳ مرحله ساده تقسیم شده</p>
 <ol>
 <li>نصب داکر</li>
 <li>دپلوی سرویس</li>
 <li>تست DNS</li>
 </ol>
-<h4 id="1-نصب-داکر">1. نصب داکر</h4>
+<h3 id="1-نصب-داکر">1. نصب داکر</h3>
 <p>برای نصب داکر نسبت به سیستم‌عاملی که دارین طبق وبسایت داکر مراحل رو انجام بدین تا نصب انجام بشه</p>
 <p><a href="https://docs.docker.com/engine/install/" target="_blank" rel="noopener">https://docs.docker.com/engine/install/</a></p>
-<h4 id="2-دپلوی-سرویس">2. دپلوی سرویس</h4>
+<h3 id="2-دپلوی-سرویس">2. دپلوی سرویس</h3>
 <p>ابتدا روی سرور این دستور رو وارد کنید تا ریپوزیتوری کلون بشه:</p>
 <pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>git clone https://github.com/JulyWitch/dns-forwarder.git</span></span></code></pre>
 <p>حالا آیپی سرور مجازی خودتون رو پیدا کنید و کپی کنید، اگه ندارید میتونید از طریق ترمینال با دستور زیر پرینتش کنید.</p>
@@ -37,7 +37,7 @@
 <pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>VPS_IP=آیپی-سرور-شما envsubst &#x3C; dnsmasq/proxy.conf.template > dnsmasq/proxy.conf</span></span></code></pre>
 <p>کانفیگ انجام شد، با دستور زیر پروژه رو دپلوی کنید:</p>
 <pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>docker compose up -d</span></span></code></pre>
-<h4 id="3-تست-dns">3. تست DNS</h4>
+<h3 id="3-تست-dns">3. تست DNS</h3>
 <p>من اینجا برای لینوکس و مکینتاش می‌نویسم،
 با ویرایشگر متن دلخواهتون فایل زیر رو باز کنید</p>
 <pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>/etc/resolv.conf</span></span></code></pre>
@@ -46,7 +46,7 @@
 <p>حالا برای اینکه ببینیم اتصال به درستی برقرار شده از دستور زیر استفاده کنید</p>
 <pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>dig docker.io</span></span></code></pre>
 <p>باید توی خروجی این دستور آیپی سرور خودتون رو هم ببینید که بهش وصل شده. اگه میبینید پس تمام و میتونید از این DNS استفاده کنید.</p>
-<h3 id="نگهداری-مدیریت-و-عیبیابی">نگهداری، مدیریت و عیب‌یابی</h3>
+<h2 id="نگهداری-مدیریت-و-عیبیابی">نگهداری، مدیریت و عیب‌یابی</h2>
 <p><strong>چطور میتونیم دامنه جدید اضافه کنیم؟</strong>
 برای اینکه یه دامنه جدید به سرویس اضافه کنید باید طبق فرمتی که توی فایل <code>dnsmasq/proxy.conf</code> تعریف شده، دامنه جدید رو اضافه کنید.</p>
 <p><strong>سرویس براتون کار نمیکنه</strong>
