@@ -21,7 +21,6 @@ export interface Project {
 
 const stars = (repo: string) => async () => ({ kind: 'stars' as const, value: await githubStars(repo) });
 
-// Persian (`fa`) descriptions and alt texts are DRAFTS for the site owner to review.
 export const projects: Project[] = [
   {
     name: 'Fastest icon search engine',
