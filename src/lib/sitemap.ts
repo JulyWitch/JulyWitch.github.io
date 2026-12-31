@@ -9,7 +9,7 @@ export async function sitemap(site: URL, langs = LANGS as readonly ('en' | 'fa')
       const alternates = LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${url(path(l, page))}"/>`).join('');
       entries.push(`<url><loc>${url(path(lang, page))}</loc>${alternates}</url>`);
     }
-    for (const post of await getPosts(lang)) entries.push(`<url><loc>${url(post.url)}</loc><lastmod>${post.data.date.toISOString()}</lastmod></url>`);
+    for (const post of await getPosts(lang)) entries.push(`<url><loc>${url(post.url)}</loc><lastmod>${(post.data.updated ?? post.data.date).toISOString()}</lastmod></url>`);
     // A tag with a single Post repeats that Post, so it is noindex and not listed.
     for (const tag of (await getTags(lang)).filter((t) => t.posts.length > 1)) entries.push(`<url><loc>${url(path(lang, `tags/${tag.slug}/`))}</loc></url>`);
   }

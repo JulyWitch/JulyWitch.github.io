@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Giscus from '../../../components/Giscus.astro';
 import { formatDate, formatNumber, getPosts, readingMinutes, tagSlug, type Post } from '../../../lib/posts';
+import { person } from '../../../lib/person';
 import { LANGS, path, ui, type Lang } from '../../../i18n/ui';
 import { legacyCommentTerms } from '../../../lib/redirects.mjs';
 import sharp from 'sharp';
@@ -26,7 +27,7 @@ const t = ui[lang];
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth <= 4);
 const minDepth = Math.min(...toc.map((h) => h.depth));
-const { cover, title, date, description, tags } = post.data;
+const { cover, title, date, updated, description, tags } = post.data;
 // The cover is not repeated when the Post already shows that image itself.
 const showCover = cover && !post.body?.includes(cover.image);
 const size = showCover ? await sharp(join(process.cwd(), 'public', cover.image)).metadata() : null;
@@ -40,8 +41,9 @@ const jsonLd = {
   image: new URL(cover?.image ?? '/og.png', Astro.site).href,
   mainEntityOfPage: new URL(post.url, Astro.site).href,
   datePublished: date.toISOString(),
+  ...(updated && { dateModified: updated.toISOString() }),
   inLanguage: lang,
-  author: { '@type': 'Person', name: t.name, url: new URL(path(lang), Astro.site).href },
+  author: person(lang),
   url: new URL(post.url, Astro.site).href,
 };
 ---
@@ -60,7 +62,9 @@ const jsonLd = {
     <header>
       <h1 class="text-3xl md:text-5xl">{title}</h1>
       <p class="mt-4 flex flex-wrap gap-x-5 text-sm text-muted" data-pagefind-ignore>
+        <a href={path(lang, 'about/')} rel="author" class="link">{t.name}</a>
         <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>
+        {updated && <span>{t.updated} <time datetime={updated.toISOString()}>{formatDate(updated, lang)}</time></span>}
         <span>{formatNumber(readingMinutes(post), lang)} {t.minutes}</span>
       </p>
       {tags?.length ? (

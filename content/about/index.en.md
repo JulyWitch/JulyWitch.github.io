@@ -4,7 +4,9 @@ title: About
 
 Hi,
 
-I'm Sajad, and this is my personal blog. I'm interested in **technology**, and in technical work more broadly. I have tried many tools and languages out of curiosity, to see how they work, and with a few of them things went well and we got along.
+I'm Sajad Abdollahi ([JulyWitch on GitHub](https://github.com/JulyWitch)), a software engineer. I build iOS, Android and web apps with Flutter, React Native and Next.js, with Node.js backends and AI features. My open-source work includes a [browser-only icon search engine](https://icons-search.sajadabdollahi.ir), the [Dururu](https://github.com/JulyWitch/Dururu) music player for Subsonic servers, and the Flutter package [animated_snack_bar](https://pub.dev/packages/animated_snack_bar).
+
+This is my personal blog. I'm interested in **technology**, and in technical work more broadly. I have tried many tools and languages out of curiosity, to see how they work, and with a few of them things went well and we got along.
 
 I built this blog to share what I learn along the way, and because I needed a place to keep my notes so I can go back to them later. **Why a blog?** So far it has turned out to be the best place. I used Twitter and LinkedIn before, but after a while they became very hard to reach, so this time I showed up with a blog.
 

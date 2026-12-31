@@ -15,6 +15,7 @@ export const CONTACT = {
   github: 'https://github.com/JulyWitch',
   linkedin: 'https://www.linkedin.com/in/sajad-abdollahi-viracode/',
   stackoverflow: 'https://stackoverflow.com/users/13547175/sajad-abdollahi',
+  x: 'https://twitter.com/July_Witch',
 };
 
 export const GA_ID = 'G-YJFPSE4ZX5';

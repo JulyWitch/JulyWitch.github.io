@@ -1,6 +1,7 @@
 ---
 import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { person } from '../../lib/person';
 import { langPaths, ui, type Lang } from '../../i18n/ui';
 
 export const getStaticPaths = () => langPaths();
@@ -10,7 +11,7 @@ const entry = (await getEntry('about', `index.${lang}`))!;
 const { Content } = await render(entry);
 ---
 
-<Base lang={lang} page="about/" title={entry.data.title} description={t.aboutDescription}>
+<Base lang={lang} page="about/" title={entry.data.title} description={t.aboutDescription} jsonLd={{ '@context': 'https://schema.org', ...person(lang) }}>
   <div class="wrap max-w-3xl! pt-14">
     <h1 class="mb-8 text-4xl md:text-5xl">{entry.data.title}</h1>
     <div class="prose"><Content /></div>

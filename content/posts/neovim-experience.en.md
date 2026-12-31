@@ -1,6 +1,7 @@
 ---
 title: Why I Ditched Modern IDEs for Neovim (And What It Taught Me About Coding)
 date: 2025-01-22T12:00:00-05:00
+updated: 2026-12-31
 tags:
   - neovim-experience
   - neovim
@@ -25,15 +26,17 @@ cover:
   hidden: false
 ---
 
+**Short answer:** after six months with Neovim I code faster, and I understand how LSP, linting and formatting work. The learning curve is brutal. If you are on a tight deadline or value simplicity, stay with VS Code.
+
 Six months ago, I made a decision that felt borderline reckless: I uninstalled VS Code, my trusty code companion for five years, and switched to Neovim. In other words I did `rm -rf vscode; nvim .`
 
-I'm a full time SWE working on projects with different languages and setups, So this was not just a casual experiment, It was a hard pivot that suddenly reduced my productivity. I spent weekends and after-work time to tweak configs, Figuring out Lua syntax and muttering curses LSPs. I tried and I could adopt with it, It taught me great lessons about coding efficiency, tooling, project structure, file browsing and many more.
+I'm a full time SWE working on projects with different languages and setups, So this was not just a casual experiment, It was a hard pivot that suddenly reduced my productivity. I spent weekends and after-work time to tweak configs, Figuring out Lua syntax and muttering curses LSPs. I tried and I could adapt to it, It taught me great lessons about coding efficiency, tooling, project structure, file browsing and many more.
 
 Here is why I don't regret it and what I wish I'd known sooner.
 
 ---
 
-## **First Month: “What Have I Done?”**  
+## **What was the first month like?**  
 TBH My first week felt like learning to code all over again.  
 
 - **Lua** I’d never written a line of Lua. Suddenly, I was knee deep in `init.lua`, figuring out with plugin managers (`Lazy.nvim`, I love you now) and debugging cryptic errors.  
@@ -44,16 +47,16 @@ My productivity reduced. I worked slower and I was figuring out the tool instead
 
 ---
 
-## **The Turning Point: “Oh. *This* Is Why People Do This.”**  
+## **When did Neovim start to pay off?**  
 Around month two, things clicked. Neovim stopped fighting me and I was starting to enjoy it.
 
 - **Speed Is a Feature:** No more mouse. I could simply navigate between files with `Telescope`, jump between splits with `Ctrl+hjkl`, and bulk change code with `%s` substitution.
 - **Understanding the Machine:** Configuring my own LSP setup for TypeScript and other langs gave me a good grasp of how these things work out of the box. I *finally* grasped how linting, formatting, and autocompletion *actually work* under the hood, knowledge that’s made me a better debugger.  
-- **Minimal and simplictiy:** Modern IDEs bombard you with features. Neovim forced me to ask: *What do I **truly** need?*, I could add only things I need and keep my focus on the code instead of thousands of icons, Texts and notifications. 
+- **Minimal and simplicity:** Modern IDEs bombard you with features. Neovim forced me to ask: *What do I **truly** need?*, I could add only things I need and keep my focus on the code instead of thousands of icons, Texts and notifications. 
 
 ---
 
-## **What Neovim Taught Me About Coding** 
+## **What did Neovim teach me about coding?**
 Beyond the editor wars, this experiment reshaped how I approach coding work:
 
 1. Modern tools prioritize user-friendliness over customization options. Neovim taught me to tailor workflows to my needs—not the other way around.

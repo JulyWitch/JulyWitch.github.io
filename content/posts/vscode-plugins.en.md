@@ -1,6 +1,7 @@
 ---
-title: "3 Necessarily VS Code extensions for a developer"
+title: "3 Essential VS Code Extensions for Developers"
 date: 2017-03-02T12:00:00-05:00
+updated: 2026-12-31
 tags: ["vscode-plugins", "vscode"]
 author: "Sajad"
 showToc: true
@@ -21,6 +22,8 @@ cover:
     relative: false # when using page bundles set this to true
     hidden: false # only hide on current single page
 ---
+
+**Short answer:** install Git Graph to read Git history, VS Code Google Translate to translate text in the editor, and WakaTime to track coding time.
 
 VS Code is a popular code editor among developers.
 
@@ -45,7 +48,7 @@ I personally love this one, It translates raw texts in VS Code using a simple, f
 
 
 After [installing the extension](https://marketplace.visualstudio.com/items?itemName=funkyremi.vscode-google-translate), Go to a file and select a text, Then open the command palette and type translate,
-Select `Transalte selection(s)` and select the target language.
+Select `Translate selection(s)` and select the target language.
 
 It will help you when you are using a foreign API, Or when you want a simple translation for your app.
 

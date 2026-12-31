@@ -1,6 +1,7 @@
 ---
 title: "The Over-Refactoring Trap: When to Refactor and When to Stop"
 date: 2025-01-25T12:00:00-05:00
+updated: 2026-12-31
 tags:
   - refactor
   - over-refactor
@@ -12,7 +13,7 @@ TocOpen: false
 draft: false
 hidemeta: false
 comments: true
-description:
+description: "When refactoring helps and when to stop: three rules and the warning signs, from a Flutter project that went wrong."
 disableHLJS: false
 disableShare: false
 hideSummary: false
@@ -26,13 +27,15 @@ cover:
   hidden: false
 ---
 
+**Short answer:** stop refactoring when the change adds no value for the user. Refactor a code block when it repeats enough, does one atomic thing and is a well-defined task. If you keep adding parameters to a shared component, rethink the abstraction. Too much refactoring makes code harder to navigate and change, slows onboarding and causes bugs that spread between screens.
+
 **Disclaimer:** This post is based on my personal opinions and experiences,
 and I might be wrong. Your perspective or experience might differ, and I’m open to learning from constructive feedback and discussion.
 
 
 In the early days of my career (around 5 years ago), I was tasked with building a simple social media mobile app in Flutter.
 I developed the application to MVP version, and along the way, I refactored every single widget with the intention
-of acheiveing "clean code".
+of achieving "clean code".
 I was obsessed with DRY principle and created countless reusable code blocks, all to avoid rewriting the same code.
 
 But I'd already made my first mistake
@@ -59,8 +62,8 @@ function PhoneNumberInput({ initialValue, checkUniqueness, countriesList, checkI
 ```
 
 Suddenly I saw myself taking care of a big component that is not abstract anymore.
-I admit it, I was wrong and in a rapid develoment to reach to the deadline,
-ant there was no time for breaking countless reusable but complicated and error prone components.
+I admit it, I was wrong and in a rapid development to reach the deadline,
+and there was no time for breaking countless reusable but complicated and error prone components.
 
 ---
 
@@ -105,7 +108,7 @@ Hard truths I learned:
 
 ![YesBut](/images/refactor-yes-but.png)
 
-## Where to refactor
+## When is refactoring worth it?
 
 My rules for refactoring are pretty simple
 
@@ -113,7 +116,7 @@ My rules for refactoring are pretty simple
 - The code block and what it does is atomic
 - It is a well defined task
 
-## When to stop
+## When should you stop refactoring?
 
 - **"Oh I'm improving the Code":** Refactoring makes us developers feel productive,
   Now your duty is to find out if this refactoring is gonna add user value or is it just the "Programmer Ego" telling you to do this.

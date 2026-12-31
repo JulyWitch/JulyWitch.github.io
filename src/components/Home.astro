@@ -6,7 +6,7 @@ import ProjectCard from './ProjectCard.astro';
 import Terminal from './Terminal.astro';
 import Traces from './Traces.astro';
 import photo from '../assets/photo.jpg';
-import { CONTACT } from '../config';
+import { person, PERSON_ID } from '../lib/person';
 import { path, ui, type Lang } from '../i18n/ui';
 import { formatDate, formatNumber, getPosts } from '../lib/posts';
 import { projects } from '../lib/projects';
@@ -19,15 +19,17 @@ const spans = ['s4', 's2', 's2', 's2', 's2'];
 // The end of the headline carries the colour and is retyped in turn.
 const tail = t.heroWords[0];
 const lead = t.heroTitle.slice(0, -tail.length).trim();
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: t.name,
-  jobTitle: t.role,
-  image: new URL(photo.src, Astro.site).href,
-  url: new URL(path(lang), Astro.site).href,
-  sameAs: [CONTACT.github, CONTACT.linkedin, CONTACT.stackoverflow],
-};
+const jsonLd = [
+  { '@context': 'https://schema.org', ...person(lang), image: new URL(photo.src, Astro.site).href },
+  ...projects.map((p) => ({
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: p.name,
+    description: p.description[lang],
+    codeRepository: `https://github.com/${p.repo}`,
+    author: { '@id': PERSON_ID },
+  })),
+];
 ---
 
 <Base lang={lang} page="" jsonLd={jsonLd}>

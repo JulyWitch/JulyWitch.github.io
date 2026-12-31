@@ -1,6 +1,8 @@
 ---
 title: NLP basics
 date: 2017-03-02T12:00:00-05:00
+updated: 2026-12-31
+description: "NLP basics cheatsheet: text classification with Naive Bayes, logistic regression and HMMs, plus n-grams, TF-IDF, Word2Vec and F-measure."
 tags:
   - nlp
   - natural-language-processing
@@ -399,3 +401,7 @@ In a Hidden Markov Model, the states represent the hidden (unobservable) conditi
 
 ### **Decoding in HMM**
 Decoding in HMM refers to the process of determining the most likely sequence of hidden states given a sequence of observations. The most common algorithm used for decoding is the **Viterbi algorithm**, which finds the single most likely sequence of states by dynamically computing the probability of the most likely path to each state at each time step. Decoding is essential for tasks like speech recognition and part-of-speech tagging, where the goal is to infer the underlying state sequence
+
+## Further reading
+
+- [Speech and Language Processing, Jurafsky and Martin](https://web.stanford.edu/~jurafsky/slp3/)
