@@ -1,0 +1,73 @@
+---
+import { GA_ID } from '../config';
+import { path, ui, type Lang } from '../i18n/ui';
+
+export interface Props {
+  lang: Lang;
+  /** Page path below the language root, e.g. "posts/x/". */
+  page: string;
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  /** Path of the same content in the other language; omit for pages with no counterpart. */
+  alternate?: string | null;
+  jsonLd?: object;
+  noindex?: boolean;
+}
+
+const { lang, page, description, image = '/og.png', type = 'website', jsonLd, noindex } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'en' ? 'fa' : 'en';
+const title = Astro.props.title ? `${Astro.props.title} | ${t.name}` : t.metaTitle;
+const desc = description || t.metaDescription;
+const alternate = Astro.props.alternate === undefined ? path(other, page) : Astro.props.alternate;
+const url = (p: string) => new URL(p, Astro.site).href;
+const canonical = url(path(lang, page));
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script is:inline>
+  try {
+    if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+  } catch {}
+</script>
+<title>{title}</title>
+<meta name="description" content={desc} />
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+{!noindex && alternate && (
+  <>
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={other} href={url(alternate)} />
+    <link rel="alternate" hreflang="x-default" href={lang === 'en' ? canonical : url(alternate)} />
+  </>
+)}
+<link rel="alternate" type="application/rss+xml" title={`${t.name}: ${t.blog}`} href={path(lang, 'rss.xml')} />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={desc} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={url(image)} />
+<meta property="og:site_name" content={t.name} />
+<meta property="og:locale" content={lang === 'fa' ? 'fa_IR' : 'en_US'} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={desc} />
+<meta name="twitter:image" content={url(image)} />
+<link rel="icon" href="/icons/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
+<link rel="apple-touch-icon" href="/icons/apple-icon.png" />
+<meta name="theme-color" content="#090b10" />
+{jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+{import.meta.env.PROD && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+    <script is:inline define:vars={{ GA_ID }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', GA_ID);
+    </script>
+  </>
+)}

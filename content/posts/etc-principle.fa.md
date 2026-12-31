@@ -9,9 +9,7 @@ draft: false
 hidemeta: false
 comments: true
 description: ""
-disableHLJS: true # to disable highlightjs
 disableShare: false
-disableHLJS: false
 hideSummary: false
 searchHidden: true
 ShowReadingTime: true

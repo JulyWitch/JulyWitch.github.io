@@ -1,0 +1,112 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Giscus from '../../../components/Giscus.astro';
+import { formatDate, formatNumber, getPosts, readingMinutes, tagSlug, type Post } from '../../../lib/posts';
+import { LANGS, path, ui, type Lang } from '../../../i18n/ui';
+import { legacyCommentTerms } from '../../../lib/redirects.mjs';
+import sharp from 'sharp';
+import { join } from 'node:path';
+
+export async function getStaticPaths() {
+  const perLang = await Promise.all(
+    LANGS.map(async (lang) =>
+      (await getPosts(lang)).map((post) => ({
+        params: { lang: lang === 'en' ? undefined : lang, slug: post.slug },
+        props: { post },
+      })),
+    ),
+  );
+  return perLang.flat();
+}
+
+const { post } = Astro.props as { post: Post };
+const lang: Lang = post.lang;
+const t = ui[lang];
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth <= 4);
+const minDepth = Math.min(...toc.map((h) => h.depth));
+const { cover, title, date, description, tags } = post.data;
+// The cover is not repeated when the Post already shows that image itself.
+const showCover = cover && !post.body?.includes(cover.image);
+const size = showCover ? await sharp(join(process.cwd(), 'public', cover.image)).metadata() : null;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  datePublished: date.toISOString(),
+  inLanguage: lang,
+  author: { '@type': 'Person', name: t.name, url: new URL(path(lang), Astro.site).href },
+  url: new URL(post.url, Astro.site).href,
+};
+---
+
+<Base
+  lang={lang}
+  page={`posts/${post.slug}/`}
+  title={title}
+  description={description || (post.body ?? '').replace(/```[\s\S]*?```|\{\{<.*?>\}\}|!\[.*?\]\(.*?\)|[#>*`_\[\]]|\(http.*?\)/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 155)}
+  image={cover?.image}
+  type="article"
+  alternate={null}
+  jsonLd={jsonLd}
+>
+  <article class="wrap max-w-3xl! pt-12" data-pagefind-body>
+    <header>
+      <h1 class="text-3xl md:text-5xl">{title}</h1>
+      <p class="mt-4 flex flex-wrap gap-x-5 text-sm text-muted" data-pagefind-ignore>
+        <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>
+        <span>{formatNumber(readingMinutes(post), lang)} {t.minutes}</span>
+      </p>
+      {tags?.length ? (
+        <ul class="mt-4 flex flex-wrap gap-2" aria-label={t.tags} data-pagefind-ignore>
+          {tags.map((tag) => <li><a href={path(lang, `tags/${tagSlug(tag)}/`)} class="tag"><bdi>{tag}</bdi></a></li>)}
+        </ul>
+      ) : null}
+    </header>
+    {showCover && (
+      <img src={cover.image} alt={cover.alt || title} fetchpriority="high" width={size!.width} height={size!.height} class="mt-8 h-auto max-h-[28rem] w-full rounded-xl object-contain" />
+    )}
+    {toc.length > 1 && (
+      <details class="mt-8 rounded-xl border border-line bg-surface px-5 py-2" open data-toc data-pagefind-ignore>
+        <summary class="tap w-full cursor-pointer font-semibold">{t.toc}</summary>
+        <nav aria-label={t.toc}>
+          <ul class="pb-3 text-base">
+            {toc.map((h) => (
+              <li style={`padding-inline-start:${(h.depth - minDepth) * 1}rem`}><a href={`#${h.slug}`} class="inline-block py-1 text-muted hover:text-link">{h.text}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </details>
+    )}
+    <div class="prose mt-10">
+      <Content />
+    </div>
+    {post.data.comments && (
+      <section class="mt-16 border-t border-line pt-8" aria-labelledby="comments" data-pagefind-ignore>
+        <h2 id="comments" class="mb-6 text-2xl">{t.comments}</h2>
+        <Giscus lang={lang} term={legacyCommentTerms[post.id] ?? `${post.url.slice(1)}`} />
+      </section>
+    )}
+  </article>
+</Base>
+
+<script define:vars={{ copy: t.copy, copied: t.copied }} is:inline>
+  document.querySelectorAll('.prose pre').forEach((pre) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'code-wrap';
+    pre.before(wrap);
+    wrap.append(pre);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy';
+    button.textContent = copy;
+    button.setAttribute('aria-live', 'polite');
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(pre.querySelector('code').textContent.replace(/\n$/, ''));
+      button.textContent = copied;
+      setTimeout(() => (button.textContent = copy), 2000);
+    });
+    wrap.append(button);
+  });
+</script>

@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Booking from './Booking.astro';
+import ProjectCard from './ProjectCard.astro';
+import Terminal from './Terminal.astro';
+import Traces from './Traces.astro';
+import photo from '../assets/photo.jpg';
+import { CONTACT } from '../config';
+import { path, ui, type Lang } from '../i18n/ui';
+import { formatDate, formatNumber, getPosts } from '../lib/posts';
+import { projects } from '../lib/projects';
+import '../styles/home.css';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const posts = (await getPosts(lang)).slice(0, 3);
+const spans = ['s4', 's2', 's2', 's2', 's2'];
+// The last words of the headline carry the colour.
+const words = t.heroTitle.split(' ');
+const [lead, tail] = [words.slice(0, -2).join(' '), words.slice(-2).join(' ')];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: t.name,
+  jobTitle: t.role,
+  url: new URL(path(lang), Astro.site).href,
+  sameAs: [CONTACT.github, CONTACT.linkedin, CONTACT.stackoverflow],
+};
+---
+
+<Base lang={lang} page="" jsonLd={jsonLd}>
+  <section class="hero" aria-labelledby="hero-title" data-section="hero">
+    <Traces />
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <p class="who">
+          <Image src={photo} alt={t.photoAlt} widths={[88, 176]} sizes="44px" loading="eager" />
+          <span>{t.name} · {t.role}</span>
+        </p>
+        <h1 id="hero-title">{lead} <em>{tail}</em></h1>
+        <p class="hero__lead">{t.heroSub}</p>
+        <p class="flex flex-wrap gap-3">
+          <a href="#book" class="btn btn-primary" data-book>{t.book}</a>
+          <a href="#projects" class="btn">{t.seeProjects}</a>
+        </p>
+      </div>
+      <Terminal lang={lang} />
+    </div>
+  </section>
+
+  <section id="projects" class="wrap pt-28" aria-labelledby="projects-title" data-section="projects">
+    <p class="kicker">// {t.projectsTitle}</p>
+    <h2 id="projects-title" class="h-section">{t.projectsHead}</h2>
+    <div class="bento">
+      {projects.map((project, i) => <ProjectCard project={project} lang={lang} class={spans[i]} />)}
+    </div>
+  </section>
+
+  <section id="services" class="wrap pt-28" aria-labelledby="services-title" data-section="services">
+    <p class="kicker">// {t.servicesNav}</p>
+    <h2 id="services-title" class="h-section">{t.servicesTitle}</h2>
+    <div class="bento">
+      {t.services.map((s) => (
+        <div class="card s2">
+          <h3>{s.title}</h3>
+          <p class="muted">{s.text}</p>
+          <p class="meta"><span>{s.stack}</span></p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap pt-28" aria-labelledby="how-title" data-section="how">
+    <h2 id="how-title" class="h-section">{t.howTitle}</h2>
+    <ol class="log">
+      {t.steps.map((step, i) => (
+        <li>
+          <div><h3>{step.title}</h3><span aria-hidden="true">{formatNumber(i + 1, lang)}/{formatNumber(t.steps.length, lang)}</span></div>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap pt-28" aria-labelledby="posts-title" data-section="posts">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <h2 id="posts-title" class="h-section">{t.postsTitle}</h2>
+      <a href={path(lang, 'posts/')} class="tap link">{t.allPosts}</a>
+    </div>
+    <ul class="posts">
+      {posts.map((post) => (
+        <li>
+          <a href={post.url}>
+            <h3>{post.data.title}</h3>
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, post.lang)}</time>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <Booking lang={lang} />
+</Base>
+
+<script>
+  // A warm glow follows the pointer over each card.
+  document.querySelectorAll<HTMLElement>('.card').forEach((card) =>
+    card.addEventListener('pointermove', (e) => {
+      const box = card.getBoundingClientRect();
+      card.style.setProperty('--x', `${e.clientX - box.left}px`);
+      card.style.setProperty('--y', `${e.clientY - box.top}px`);
+    }),
+  );
+</script>

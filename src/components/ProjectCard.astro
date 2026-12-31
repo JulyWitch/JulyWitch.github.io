@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import { ui, type Lang } from '../i18n/ui';
+import { formatNumber } from '../lib/posts';
+import type { Project } from '../lib/projects';
+
+interface Props { project: Project; lang: Lang; class?: string }
+const { project, lang, class: cls } = Astro.props;
+const t = ui[lang];
+const figure = await project.figure();
+const where = project.destination === 'live' ? t.liveDemo : project.destination;
+const { shot } = project;
+---
+
+<article class:list={['card', 'project', cls]} data-project={project.name}>
+  <h3 dir="ltr"><a href={project.href} class="stretch" data-primary>{project.name}</a></h3>
+  <p class="muted">{project.description[lang]}</p>
+  <p class="links">
+    <a href={project.href} class="link">{where}<span class="sr-only">: {project.name}</span></a>
+    {project.destination !== 'GitHub' && <a href={`https://github.com/${project.repo}`} class="link">GitHub<span class="sr-only">: {project.name}</span></a>}
+  </p>
+  <p class="meta">
+    <span dir="ltr">{project.stack}</span>
+    {figure.value !== null && (
+      <span data-figure={figure.kind}><b>{formatNumber(figure.value, lang)}</b> {figure.kind === 'likes' ? t.likes : t.stars}</span>
+    )}
+  </p>
+  {shot ? (
+    <div class={`art art--${shot.kind}`} dir="ltr">
+      <Image src={shot.image} alt={shot.alt[lang]} widths={[360, 720, 1100, 1600].filter((w) => w <= shot.image.width)} sizes="(min-width: 900px) 760px, 100vw" />
+    </div>
+  ) : (
+    <pre class="art art--code" dir="ltr" tabindex="0" aria-label={t.codeLabel}><code><u>AnimatedSnackBar</u>.material(
+  <i>'This a snackbar with info type'</i>,
+  type: <u>AnimatedSnackBarType</u>.info,
+).show(context);</code></pre>
+  )}
+</article>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui } from '../i18n/ui';
+---
+
+<Base lang="en" page="404.html" title={ui.en.notFound} alternate={null} noindex>
+  <div class="wrap pt-24 text-center">
+    <h1 class="text-4xl">{ui.en.notFound}</h1>
+    <p class="mt-6"><a href="/" class="btn btn-primary">{ui.en.home}</a></p>
+    <p class="mt-10" lang="fa" dir="rtl">{ui.fa.notFound} <a href="/fa/" class="tap link">{ui.fa.home}</a></p>
+  </div>
+</Base>

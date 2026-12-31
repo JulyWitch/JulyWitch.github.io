@@ -1,0 +1,19 @@
+---
+import { GISCUS } from '../config';
+interface Props { lang: string; term: string }
+const { lang, term } = Astro.props;
+---
+
+<div class="giscus" data-term={term}></div>
+<script is:inline define:vars={{ GISCUS, lang, term }}>
+  const s = document.createElement('script');
+  s.src = 'https://giscus.app/client.js';
+  s.async = true;
+  s.crossOrigin = 'anonymous';
+  Object.assign(s.dataset, {
+    repo: GISCUS.repo, repoId: GISCUS.repoId, category: GISCUS.category, categoryId: GISCUS.categoryId,
+    mapping: 'specific', term, strict: '0', reactionsEnabled: '1', emitMetadata: '0',
+    inputPosition: 'top', lang, loading: 'lazy', theme: document.documentElement.dataset.theme,
+  });
+  document.querySelector('.giscus').after(s);
+</script>

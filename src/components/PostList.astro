@@ -1,0 +1,19 @@
+---
+import { formatDate, type Post } from '../lib/posts';
+interface Props { posts: Post[]; heading?: 'h2' | 'h3' }
+const { posts, heading: H = 'h2' } = Astro.props;
+---
+
+<ul class="divide-y divide-line border-y border-line">
+  {posts.map((post) => (
+    <li>
+      <a href={post.url} class="group grid gap-1 py-6 md:grid-cols-[13rem_1fr] md:gap-8">
+        <time datetime={post.data.date.toISOString()} class="text-sm text-muted md:pt-1">{formatDate(post.data.date, post.lang)}</time>
+        <span>
+          <H class="text-xl group-hover:text-link">{post.data.title}</H>
+          {post.data.description && <span class="mt-1 block text-muted">{post.data.description}</span>}
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

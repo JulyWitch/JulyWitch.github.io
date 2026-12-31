@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import { langPaths, ui, type Lang } from '../../i18n/ui';
+
+export const getStaticPaths = () => langPaths();
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+---
+
+<Base lang={lang} page="search/" title={t.search}>
+  <div class="wrap max-w-3xl! pt-14">
+    <h1 class="mb-8 text-4xl md:text-5xl">{t.search}</h1>
+    <label for="q" class="mb-2 block font-semibold">{t.searchLabel}</label>
+    <input id="q" type="search" autocomplete="off" class="w-full rounded-xl border border-line bg-surface px-4 py-3 text-lg" />
+    <p class="mt-4 text-muted" role="status" data-status data-none={t.searchNone} data-error={t.searchError} data-results={t.results}></p>
+    <ol class="mt-4 divide-y divide-line" data-results-list></ol>
+  </div>
+</Base>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#q')!;
+  const status = document.querySelector<HTMLElement>('[data-status]')!;
+  const list = document.querySelector<HTMLOListElement>('[data-results-list]')!;
+  let pagefind: Promise<any> | undefined;
+  let latest = 0;
+
+  async function search() {
+    const run = ++latest;
+    const query = input.value.trim();
+    if (!query) { list.replaceChildren(); status.textContent = ''; return; }
+    try {
+      // Generated after the site build; picks the index matching <html lang>.
+      const bundle = '/pagefind/pagefind.js';
+      pagefind ??= import(/* @vite-ignore */ bundle);
+      const found = await (await pagefind).search(query);
+      const pages: any[] = await Promise.all(found.results.slice(0, 20).map((r: any) => r.data()));
+      if (run !== latest) return;
+      list.replaceChildren(
+        ...pages.map((page) => {
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = page.url;
+          link.className = 'block py-5';
+          const title = document.createElement('h2');
+          title.className = 'text-xl';
+          title.textContent = page.meta.title;
+          const excerpt = document.createElement('p');
+          excerpt.className = 'mt-1 text-muted';
+          excerpt.innerHTML = page.excerpt; // Pagefind escapes the page text and adds only <mark>.
+          link.append(title, excerpt);
+          item.append(link);
+          return item;
+        }),
+      );
+      const count = new Intl.NumberFormat(document.documentElement.lang === 'fa' ? 'fa-IR' : 'en-US').format(pages.length);
+      status.textContent = pages.length ? `${count} ${status.dataset.results}` : status.dataset.none!;
+    } catch (error) {
+      console.error(error);
+      pagefind = undefined;
+      status.textContent = status.dataset.error!;
+    }
+  }
+  input.addEventListener('input', search);
+</script>

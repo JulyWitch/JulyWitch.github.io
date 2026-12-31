@@ -1,0 +1,22 @@
+---
+import { BOOKING_URL, CONTACT } from '../config';
+import { ui, type Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+---
+
+<section id="book" class="wrap pt-28" aria-labelledby="book-title">
+  <div class="book grid gap-10 rounded-3xl border border-line p-6 md:p-12 lg:grid-cols-[1fr_1.35fr]">
+    <div>
+      <h2 id="book-title" class="h-section">{t.bookTitle}</h2>
+      <p class="mt-4 text-muted">{t.bookSub}</p>
+      <a href={BOOKING_URL} class="btn btn-primary mt-7" target="_blank" rel="noopener" data-booking-link>{t.book}</a>
+      <p class="mt-10 text-muted">{t.bookFallback}</p>
+      <ul class="flex flex-col">
+        <li><a href={`mailto:${CONTACT.email}`} class="tap link break-all"><bdi>{CONTACT.email}</bdi></a></li>
+        <li><a href={CONTACT.telegram} class="tap link">{t.telegram}</a></li>
+      </ul>
+    </div>
+    <iframe src={BOOKING_URL} title={t.bookFrame} loading="lazy" class="h-[40rem] w-full rounded-2xl border-0 bg-white"></iframe>
+  </div>
+</section>

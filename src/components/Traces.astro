@@ -1,0 +1,68 @@
+<canvas class="traces" aria-hidden="true"></canvas>
+
+<script>
+  /* Circuit traces with light pulses behind the hero. Still when motion is reduced. */
+  const canvas = document.querySelector<HTMLCanvasElement>('.traces');
+  const g = canvas?.getContext('2d');
+  if (canvas && g) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    let width = 0, height = 0, visible = true, frame = 0;
+    let traces: { points: number[][]; t: number; speed: number; cool: boolean }[] = [];
+    const sign = () => (Math.random() < 0.5 ? -1 : 1);
+    const at = (points: number[][], t: number) => {
+      const n = points.length - 1;
+      const s = Math.min(n - 1, Math.floor(t * n));
+      const f = t * n - s;
+      return [0, 1].map((i) => points[s][i] + (points[s + 1][i] - points[s][i]) * f);
+    };
+    const draw = () => {
+      frame = 0;
+      const css = getComputedStyle(document.documentElement);
+      const [line, amber, cyan] = ['--line', '--accent', '--cyan'].map((v) => css.getPropertyValue(v));
+      g.clearRect(0, 0, width, height);
+      for (const trace of traces) {
+        g.strokeStyle = line;
+        g.beginPath();
+        trace.points.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+        g.stroke();
+        g.fillStyle = trace.cool ? cyan : amber;
+        for (let k = 0; k < 16; k++) {
+          const t = trace.t - k * 0.006;
+          if (t < 0) break;
+          const [x, y] = at(trace.points, t);
+          g.globalAlpha = 1 - k / 16;
+          g.fillRect(x - 1, y - 1, 2, 2);
+        }
+        g.globalAlpha = 1;
+        if (!still.matches) trace.t = (trace.t + trace.speed) % 1;
+      }
+      if (!still.matches && visible) frame = requestAnimationFrame(draw);
+    };
+    const redraw = () => { if (!frame) draw(); };
+    const size = () => {
+      const ratio = devicePixelRatio;
+      width = canvas.offsetWidth;
+      height = canvas.offsetHeight;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      g.setTransform(ratio, 0, 0, ratio, 0, 0);
+      traces = Array.from({ length: Math.min(24, Math.round(width / 60)) }, () => {
+        let x = Math.round((Math.random() * width) / 48) * 48;
+        let y = Math.round((Math.random() * height) / 48) * 48;
+        const points = [[x, y]];
+        for (let k = 0; k < 5; k++) {
+          if (k % 2) y += sign() * 96;
+          else x += sign() * 144;
+          points.push([x, y]);
+        }
+        return { points, t: Math.random(), speed: 0.0012 + Math.random() * 0.002, cool: Math.random() < 0.3 };
+      });
+      redraw();
+    };
+    addEventListener('resize', size);
+    still.addEventListener('change', redraw);
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) redraw(); }).observe(canvas);
+    new MutationObserver(redraw).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+    size();
+  }
+</script>

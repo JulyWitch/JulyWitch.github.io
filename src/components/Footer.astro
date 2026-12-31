@@ -1,0 +1,25 @@
+---
+import { CONTACT } from '../config';
+import { path, ui, type Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const contacts = [
+  { href: `mailto:${CONTACT.email}`, label: t.email },
+  { href: CONTACT.telegram, label: t.telegram },
+  { href: CONTACT.github, label: 'GitHub' },
+  { href: CONTACT.linkedin, label: 'LinkedIn' },
+  { href: CONTACT.stackoverflow, label: 'Stack Overflow' },
+];
+---
+
+<footer class="mt-28 border-t border-line font-mono text-sm">
+  <div class="wrap flex flex-col gap-4 py-8 md:flex-row md:items-center md:justify-between">
+    <ul class="flex flex-wrap gap-x-6" aria-label={t.contact}>
+      {contacts.map((c) => <li><a href={c.href} class="tap" rel="me">{c.label}</a></li>)}
+    </ul>
+    <ul class="flex flex-wrap gap-x-6 text-muted">
+      <li><a href={path(lang, 'about/')} class="tap">{t.about}</a></li>
+      <li><a href={path(lang, 'rss.xml')} class="tap">{t.rss}</a></li>
+    </ul>
+  </div>
+</footer>

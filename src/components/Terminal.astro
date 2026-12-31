@@ -1,0 +1,60 @@
+---
+import { BOOKING_URL } from '../config';
+import { ui, type Lang } from '../i18n/ui';
+import { projects } from '../lib/projects';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const answers = {
+  whoami: [t.name, t.heroTitle],
+  stack: t.services.map((s) => `${s.title}: ${s.stack}`),
+  help: [t.terminalHelp],
+};
+const links = projects.map((p) => ({ name: p.name, href: p.href }));
+const data = { answers, links, book: { href: BOOKING_URL, label: t.book }, unknown: t.terminalUnknown };
+---
+
+<div class="term" role="group" aria-label={t.terminal} data-terminal={JSON.stringify(data)}>
+  <div class="term__bar" dir="ltr" aria-hidden="true"><i></i><i></i><i></i><span>sajad@web: ~</span></div>
+  <div class="term__out" aria-live="polite" tabindex="0"></div>
+  <div class="term__cmds" dir="ltr">{['whoami', 'ls projects', 'stack', 'book'].map((c) => <button type="button">{c}</button>)}</div>
+  <form class="term__ask" dir="ltr"><span aria-hidden="true">❯</span><input aria-label={t.terminal} placeholder={t.terminalHint} autocomplete="off" autocapitalize="off" spellcheck="false" /></form>
+</div>
+
+<script>
+  const term = document.querySelector<HTMLElement>('[data-terminal]');
+  if (term) {
+    const { answers, links, book, unknown } = JSON.parse(term.dataset.terminal!);
+    const out = term.querySelector<HTMLElement>('.term__out')!;
+    const input = term.querySelector('input')!;
+    const line = (cls: string, ...nodes: (string | Node)[]) => {
+      const el = document.createElement('p');
+      el.className = cls;
+      el.dir = 'auto';
+      el.append(...nodes);
+      out.append(el);
+    };
+    const anchor = (href: string, text: string) => Object.assign(document.createElement('a'), { href, textContent: text });
+    const run = (value: string) => {
+      const command = value.trim().toLowerCase();
+      if (!command) return;
+      if (command === 'clear') return out.replaceChildren();
+      line('term__cmd', `❯ ${command}`);
+      out.lastElementChild!.setAttribute('dir', 'ltr');
+      if (command === 'ls projects' || command === 'ls') {
+        for (const project of links) line('', anchor(project.href, `${project.name}/`));
+      } else if (command === 'book') line('', anchor(book.href, book.label));
+      else if (Object.hasOwn(answers, command)) for (const text of answers[command]) line('', text);
+      else line('muted', unknown);
+      out.scrollTop = out.scrollHeight;
+    };
+    run('whoami');
+    run('ls projects');
+    term.querySelectorAll('.term__cmds button').forEach((b) => b.addEventListener('click', () => run(b.textContent!)));
+    term.querySelector('form')!.addEventListener('submit', (e) => {
+      e.preventDefault();
+      run(input.value);
+      input.value = '';
+    });
+  }
+</script>

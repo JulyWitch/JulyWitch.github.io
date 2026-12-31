@@ -1,2 +1,10 @@
-public/
+node_modules/
+dist/
+dist-*/
+.astro/
+test-results/
+playwright-report/
 content/.obsidian
+tests/employer-denylist.local.txt
+.DS_Store
+dist-test/

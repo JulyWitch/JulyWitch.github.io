@@ -1,0 +1,28 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostList from '../../../components/PostList.astro';
+import { getTags, type Post } from '../../../lib/posts';
+import { LANGS, path, ui, type Lang } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const perLang = await Promise.all(
+    LANGS.map(async (lang) =>
+      (await getTags(lang)).map((tag) => ({
+        params: { lang: lang === 'en' ? undefined : lang, tag: tag.slug },
+        props: { lang, name: tag.name, posts: tag.posts },
+      })),
+    ),
+  );
+  return perLang.flat();
+}
+const { lang, name, posts } = Astro.props as { lang: Lang; name: string; posts: Post[] };
+const t = ui[lang];
+---
+
+<Base lang={lang} page={`tags/${Astro.params.tag}/`} title={`${t.taggedWith} ${name}`} alternate={null}>
+  <div class="wrap max-w-4xl! pt-14">
+    <h1 class="mb-3 text-3xl md:text-4xl">{t.taggedWith} <bdi>{name}</bdi></h1>
+    <p class="mb-8"><a href={path(lang, 'tags/')} class="tap link">{t.allTags}</a></p>
+    <PostList posts={posts} />
+  </div>
+</Base>
