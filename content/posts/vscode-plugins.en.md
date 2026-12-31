@@ -8,7 +8,7 @@ TocOpen: false
 draft: false
 hidemeta: false
 comments: true
-description: "Add more functionalities to your VS Code"
+description: "Three VS Code extensions worth installing: Git Graph for history, Google Translate for text and WakaTime for tracking coding time."
 disableShare: false
 hideSummary: false
 searchHidden: true
@@ -38,7 +38,7 @@ All you need to do is to [install it](https://marketplace.visualstudio.com/items
 
 Here you can see the Git Graph of Flutter repo (Blue line is the main branch)
 
-{{< figure src="/images/posts/vscode-plugins/gitgraph.png" title="Git Graph" >}}
+{{< figure src="/images/posts/vscode-plugins/gitgraph.webp" title="Git Graph" >}}
 
 ## 2. VS Code Google Translate
 I personally love this one, It translates raw texts in VS Code using a simple, fast, and free API.

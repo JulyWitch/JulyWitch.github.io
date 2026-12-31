@@ -31,7 +31,7 @@ test('About exists in both languages and is linked in the footer', async ({ page
 
 test('every page has title, description, canonical, social preview and alternates', async ({ page, request }) => {
   const paths = await sitemapPaths(request);
-  expect(paths.length).toBeGreaterThan(30);
+  expect(paths.length).toBeGreaterThan(15);
   const images = new Set();
   for (const path of paths) {
     const response = await page.goto(path);

@@ -19,7 +19,7 @@ const { lang, name, posts } = Astro.props as { lang: Lang; name: string; posts: 
 const t = ui[lang];
 ---
 
-<Base lang={lang} page={`tags/${Astro.params.tag}/`} title={`${t.taggedWith} ${name}`} alternate={null} description={`${t.taggedWith} ${name}: ${posts.map((post) => post.data.title).join(', ')}`.slice(0, 160)}>
+<Base lang={lang} page={`tags/${Astro.params.tag}/`} title={`${t.taggedWith} ${name}`} alternate={null} noindex={posts.length < 2} description={`${t.taggedWith} ${name}: ${posts.map((post) => post.data.title).join(', ')}`.slice(0, 160)}>
   <div class="wrap max-w-4xl! pt-14">
     <h1 class="mb-3 text-3xl md:text-4xl">{t.taggedWith} <bdi>{name}</bdi></h1>
     <p class="mb-8"><a href={path(lang, 'tags/')} class="tap link">{t.allTags}</a></p>

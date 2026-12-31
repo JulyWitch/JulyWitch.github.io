@@ -19,7 +19,9 @@ export interface Props {
 const { lang, page, description, image = '/og.png', type = 'website', jsonLd, noindex } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'en' ? 'fa' : 'en';
-const title = Astro.props.title ? `${Astro.props.title} | ${t.name}` : t.metaTitle;
+// Search results cut long titles, so a long one goes without the name.
+const full = `${Astro.props.title} | ${t.name}`;
+const title = !Astro.props.title ? t.metaTitle : full.length > 65 ? Astro.props.title : full;
 const desc = description || t.metaDescription;
 const alternate = Astro.props.alternate === undefined ? path(other, page) : Astro.props.alternate;
 const url = (p: string) => new URL(p, Astro.site).href;

@@ -24,7 +24,10 @@ export function remarkFigure() {
 export function rehypeImages() {
   return async (tree) => {
     const images = [];
-    visit(tree, 'element', (node) => node.tagName === 'img' && images.push(node));
+    // A block body: a returned value would steer the walk, and `false` ends it.
+    visit(tree, 'element', (node) => {
+      if (node.tagName === 'img') images.push(node);
+    });
     await Promise.all(
       images.map(async ({ properties }) => {
         properties.loading = 'lazy';

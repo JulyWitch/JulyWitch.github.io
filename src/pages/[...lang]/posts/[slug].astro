@@ -30,10 +30,15 @@ const { cover, title, date, description, tags } = post.data;
 // The cover is not repeated when the Post already shows that image itself.
 const showCover = cover && !post.body?.includes(cover.image);
 const size = showCover ? await sharp(join(process.cwd(), 'public', cover.image)).metadata() : null;
+const summary =
+  description || (post.body ?? '').replace(/```[\s\S]*?```|\{\{<.*?>\}\}|!\[.*?\]\(.*?\)|[#>*`_\[\]]|\(http.*?\)/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 155);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: title,
+  description: summary,
+  image: new URL(cover?.image ?? '/og.png', Astro.site).href,
+  mainEntityOfPage: new URL(post.url, Astro.site).href,
   datePublished: date.toISOString(),
   inLanguage: lang,
   author: { '@type': 'Person', name: t.name, url: new URL(path(lang), Astro.site).href },
@@ -45,7 +50,7 @@ const jsonLd = {
   lang={lang}
   page={`posts/${post.slug}/`}
   title={title}
-  description={description || (post.body ?? '').replace(/```[\s\S]*?```|\{\{<.*?>\}\}|!\[.*?\]\(.*?\)|[#>*`_\[\]]|\(http.*?\)/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 155)}
+  description={summary}
   image={cover?.image}
   type="article"
   alternate={null}

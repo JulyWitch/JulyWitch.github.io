@@ -11,7 +11,7 @@ TocOpen: false
 draft: false
 hidemeta: false
 comments: true
-description: How did uninstalling vscode and installing neovim go
+description: "What six months of replacing VS Code with Neovim taught me about tooling, speed and writing simpler code."
 disableHLJS: false
 disableShare: false
 hideSummary: false
@@ -33,7 +33,7 @@ Here is why I don't regret it and what I wish I'd known sooner.
 
 ---
 
-### **First Month: “What Have I Done?”**  
+## **First Month: “What Have I Done?”**  
 TBH My first week felt like learning to code all over again.  
 
 - **Lua** I’d never written a line of Lua. Suddenly, I was knee deep in `init.lua`, figuring out with plugin managers (`Lazy.nvim`, I love you now) and debugging cryptic errors.  
@@ -44,7 +44,7 @@ My productivity reduced. I worked slower and I was figuring out the tool instead
 
 ---
 
-### **The Turning Point: “Oh. *This* Is Why People Do This.”**  
+## **The Turning Point: “Oh. *This* Is Why People Do This.”**  
 Around month two, things clicked. Neovim stopped fighting me and I was starting to enjoy it.
 
 - **Speed Is a Feature:** No more mouse. I could simply navigate between files with `Telescope`, jump between splits with `Ctrl+hjkl`, and bulk change code with `%s` substitution.
@@ -53,7 +53,7 @@ Around month two, things clicked. Neovim stopped fighting me and I was starting 
 
 ---
 
-### **What Neovim Taught Me About Coding** 
+## **What Neovim Taught Me About Coding** 
 Beyond the editor wars, this experiment reshaped how I approach coding work:
 
 1. Modern tools prioritize user-friendliness over customization options. Neovim taught me to tailor workflows to my needs—not the other way around.

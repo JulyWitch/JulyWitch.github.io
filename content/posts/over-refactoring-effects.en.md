@@ -39,7 +39,7 @@ But I'd already made my first mistake
 
 > Too much refactoring doesn't make the code cleaner, It just makes it harder, hard to navigate, hard to change and hard to understand.
 
-### The Consequences
+## The Consequences
 
 A few weeks later, the consequences hit hard. A tester reported a bug in phone number input of login page,
 I was confident in my "clean" codebase, I jumped in, fixed the bug in my reusable `PhoneNumberInput` component,
@@ -69,7 +69,7 @@ Funny how it gets you into an infinite loop of debugging and fixing. The tasks t
 The actual problem wasn’t how I wrote the `PhoneNumberInput` or how I abstracted it. The problem was its very existence.
 I refactored the wrong component.
 
-### The Reality of Abstractions
+## The Reality of Abstractions
 
 At the start of a product, everything is easy, and Our abstractions seem logical and elegant. **Everything Makes Sense**.
 
@@ -78,7 +78,7 @@ But as the business grows, things change.
 PM, testers, and client feedback start shaping the product,
 pushing it beyond the limits you unintentionally set with your refactoring.
 
-### The Illusional Feeling
+## The Illusional Feeling
 
 Refactoring feels good, Over-Refactoring feels even better,
 In those days, I kept telling myself "Oh, I'm improving the Code",
@@ -90,7 +90,7 @@ using the known components and refactoring wisely, new members can join the team
 and start working quickly, but with over-refactored components,
 They face a steep learning curve.
 
-### Wrapping It Up
+## Wrapping It Up
 
 Hard truths I learned:
 
@@ -105,7 +105,7 @@ Hard truths I learned:
 
 ![YesBut](/images/refactor-yes-but.png)
 
-### Where to refactor
+## Where to refactor
 
 My rules for refactoring are pretty simple
 
@@ -113,7 +113,7 @@ My rules for refactoring are pretty simple
 - The code block and what it does is atomic
 - It is a well defined task
 
-### When to stop
+## When to stop
 
 - **"Oh I'm improving the Code":** Refactoring makes us developers feel productive,
   Now your duty is to find out if this refactoring is gonna add user value or is it just the "Programmer Ego" telling you to do this.

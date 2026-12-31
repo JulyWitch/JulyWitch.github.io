@@ -24,6 +24,7 @@ const jsonLd = {
   '@type': 'Person',
   name: t.name,
   jobTitle: t.role,
+  image: new URL(photo.src, Astro.site).href,
   url: new URL(path(lang), Astro.site).href,
   sameAs: [CONTACT.github, CONTACT.linkedin, CONTACT.stackoverflow],
 };
