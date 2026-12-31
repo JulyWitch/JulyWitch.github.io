@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>
+  try {
+    if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+  } catch {}
+</script><title>آموزش راه‌اندازی سرویس DNS تحریم شکن مشابه شکن | محمدسجاد عبداللهی</title><meta name="description" content="آموزش راه‌اندازی سرویس تحریم شکن اختصاصی"><link rel="canonical" href="https://sajadabdollahi.ir/fa/posts/bypass-sanctions/"><link rel="alternate" type="application/rss+xml" title="محمدسجاد عبداللهی: بلاگ" href="/fa/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="آموزش راه‌اندازی سرویس DNS تحریم شکن مشابه شکن | محمدسجاد عبداللهی"><meta property="og:description" content="آموزش راه‌اندازی سرویس تحریم شکن اختصاصی"><meta property="og:url" content="https://sajadabdollahi.ir/fa/posts/bypass-sanctions/"><meta property="og:image" content="https://sajadabdollahi.ir/og.png"><meta property="og:site_name" content="محمدسجاد عبداللهی"><meta property="og:locale" content="fa_IR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="آموزش راه‌اندازی سرویس DNS تحریم شکن مشابه شکن | محمدسجاد عبداللهی"><meta name="twitter:description" content="آموزش راه‌اندازی سرویس تحریم شکن اختصاصی"><meta name="twitter:image" content="https://sajadabdollahi.ir/og.png"><link rel="icon" href="/icons/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png"><link rel="apple-touch-icon" href="/icons/apple-icon.png"><meta name="theme-color" content="#090b10"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"آموزش راه‌اندازی سرویس DNS تحریم شکن مشابه شکن","datePublished":"2024-09-14T19:00:00.000Z","inLanguage":"fa","author":{"@type":"Person","name":"محمدسجاد عبداللهی","url":"https://sajadabdollahi.ir/fa/"},"url":"https://sajadabdollahi.ir/fa/posts/bypass-sanctions/"}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-YJFPSE4ZX5"></script><script>(function(){const GA_ID = "G-YJFPSE4ZX5";
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', GA_ID);
+    })();</script><link rel="stylesheet" href="/_astro/Base.BE7nCIwJ.css"></head><body class="flex min-h-screen flex-col"><a href="#main" class="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50">رفتن به محتوای اصلی</a><header class="sticky top-0 z-40 border-b border-line bg-bg/75 backdrop-blur-md"><div class="wrap flex h-16 items-center gap-2 sm:gap-5"><a href="/fa/" class="tap me-auto min-w-0 font-semibold leading-tight max-[420px]:text-sm">محمدسجاد عبداللهی</a><nav aria-label="فهرست" class="hidden items-center gap-6 font-mono text-sm text-muted md:flex"><a href="/fa/#projects" class="tap aria-[current=page]:text-link">پروژه‌ها</a><a href="/fa/#services" class="tap aria-[current=page]:text-link">خدمات</a><a href="/fa/posts/" class="tap aria-[current=page]:text-link" aria-current="page">بلاگ</a><a href="/fa/search/" class="tap aria-[current=page]:text-link">جستجو</a></nav><a href="/posts/" class="tap hidden text-sm text-muted md:inline-flex" lang="en" data-lang-switch>English</a><button type="button" class="hidden size-11 cursor-pointer place-items-center rounded-lg border border-line md:grid" data-theme-toggle aria-pressed="false" aria-label="پوسته‌ی روشن"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"></path></svg></button><a href="/fa/#book" class="btn btn-primary max-[420px]:px-3 max-[420px]:text-sm" data-book>رزرو جلسه</a><details class="relative md:hidden" data-menu><summary class="grid size-11 cursor-pointer list-none place-items-center rounded-lg border border-line" aria-label="فهرست"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></summary><div class="absolute end-0 top-13 flex w-56 flex-col rounded-xl border border-line bg-surface p-3"><a href="/fa/#projects" class="tap">پروژه‌ها</a><a href="/fa/#services" class="tap">خدمات</a><a href="/fa/posts/" class="tap">بلاگ</a><a href="/fa/search/" class="tap">جستجو</a><a href="/posts/" class="tap" lang="en" data-lang-switch>English</a><button type="button" class="tap cursor-pointer" data-theme-toggle aria-pressed="false">پوسته‌ی روشن</button></div></details></div></header><script type="module">var e=document.documentElement,t=document.querySelectorAll(`[data-theme-toggle]`),n=()=>t.forEach(t=>t.setAttribute(`aria-pressed`,String(e.dataset.theme===`light`)));n(),t.forEach(t=>t.addEventListener(`click`,()=>{let t=e.dataset.theme===`light`?`dark`:`light`;e.dataset.theme=t;try{localStorage.setItem(`theme`,t)}catch{}n(),document.querySelector(`iframe.giscus-frame`)?.contentWindow?.postMessage({giscus:{setConfig:{theme:t}}},`https://giscus.app`)}));var r=document.querySelector(`[data-menu]`);r?.addEventListener(`click`,e=>{e.target.closest(`a`)&&(r.open=!1)}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&r?.open&&(r.open=!1,r.querySelector(`summary`)?.focus())}),document.addEventListener(`click`,e=>{r?.open&&!r.contains(e.target)&&(r.open=!1)});</script><main id="main" class="flex-1" tabindex="-1"><article class="wrap max-w-3xl! pt-12" data-pagefind-body><header><h1 class="text-3xl md:text-5xl">آموزش راه‌اندازی سرویس DNS تحریم شکن مشابه شکن</h1><p class="mt-4 flex flex-wrap gap-x-5 text-sm text-muted" data-pagefind-ignore><time datetime="2024-09-14T19:00:00.000Z">۲۴ شهریور ۱۴۰۳</time><span>۳ دقیقه مطالعه</span></p><ul class="mt-4 flex flex-wrap gap-2" aria-label="برچسب‌ها" data-pagefind-ignore><li><a href="/fa/tags/bypass/" class="tag"><bdi>bypass</bdi></a></li><li><a href="/fa/tags/bypass-dns/" class="tag"><bdi>bypass dns</bdi></a></li><li><a href="/fa/tags/shecan/" class="tag"><bdi>shecan</bdi></a></li><li><a href="/fa/tags/403/" class="tag"><bdi>403</bdi></a></li><li><a href="/fa/tags/آموزشی/" class="tag"><bdi>آموزشی</bdi></a></li><li><a href="/fa/tags/دور-زدن-تحریم/" class="tag"><bdi>دور زدن تحریم</bdi></a></li></ul></header><details class="mt-8 rounded-xl border border-line bg-surface px-5 py-2" open data-toc data-pagefind-ignore><summary class="tap w-full cursor-pointer font-semibold">فهرست مطالب</summary><nav aria-label="فهرست مطالب"><ul class="pb-3 text-base"><li style="padding-inline-start:0rem"><a href="#چی-نیاز-داریم" class="inline-block py-1 text-muted hover:text-link">چی نیاز داریم؟</a></li><li style="padding-inline-start:0rem"><a href="#آموزش-راهاندازی" class="inline-block py-1 text-muted hover:text-link">آموزش راه‌اندازی</a></li><li style="padding-inline-start:1rem"><a href="#1-نصب-داکر" class="inline-block py-1 text-muted hover:text-link">1. نصب داکر</a></li><li style="padding-inline-start:1rem"><a href="#2-دپلوی-سرویس" class="inline-block py-1 text-muted hover:text-link">2. دپلوی سرویس</a></li><li style="padding-inline-start:1rem"><a href="#3-تست-dns" class="inline-block py-1 text-muted hover:text-link">3. تست DNS</a></li><li style="padding-inline-start:0rem"><a href="#نگهداری-مدیریت-و-عیبیابی" class="inline-block py-1 text-muted hover:text-link">نگهداری، مدیریت و عیب‌یابی</a></li></ul></nav></details><div class="prose mt-10"><p>به عنوان یه برنامه‌نویس توی ایران، توی هر استکی هم که کار کنید تحریم‌هایی که شرکت‌های خارجی گذاشتن عذاب‌آوره، یادمه اوایلی که شروع کرده بودم به برنامه‌نویسی گاهی وقتا چندین روز درگیر بیلد Gradle بودم آخرشم به خطا می‌خورد. توی این آموزش کوتاه قراره یه سرویس مثل شکن بالا بیاریم تا مارو از دست این تحریما خلاص کنه.</p>
+<p>این سرویس جئولوکیشن شما رو مخفی می‌کنه و باعث میشه تحریم سایت‌های خارجی رو دور بزنید. راه‌اندازی ساده‌ ای داره و سرعت خوبی هم به شما میده.</p>
+<p><strong>چرا از شکن و ۴۰۳ و بقیه سرویس‌ها استفاده نمی‌کنم؟</strong>
+من نه از شکن سرویس قابل قبولی دریافت کردم و نه از ۴۰۳، <strong>سرویس قابل قبول چی هست؟</strong> سرویسی که دهنت رو سرویس نکنه، به عبارت دیگه تو داری به اندازه x تلاش میکنی ولی به اندازه یک دهم x بهره‌وری میگیری. از این پترن هرجا که هست دوری کنید!</p>
+<blockquote>
+<p>Something you put more effort on it than you save</p>
+</blockquote>
+<h3 id="چی-نیاز-داریم">چی نیاز داریم؟</h3>
+<p>یه سرور مجازی خارج از ایران که حداقل ۵۱۲ مگابایت رم داشته باشه و ۲ یا ۳ گیگ حافظه</p>
+<h3 id="آموزش-راهاندازی">آموزش راه‌اندازی</h3>
+<p>آموزش به ۳ مرحله ساده تقسیم شده</p>
+<ol>
+<li>نصب داکر</li>
+<li>دپلوی سرویس</li>
+<li>تست DNS</li>
+</ol>
+<h4 id="1-نصب-داکر">1. نصب داکر</h4>
+<p>برای نصب داکر نسبت به سیستم‌عاملی که دارین طبق وبسایت داکر مراحل رو انجام بدین تا نصب انجام بشه</p>
+<p><a href="https://docs.docker.com/engine/install/">https://docs.docker.com/engine/install/</a></p>
+<h4 id="2-دپلوی-سرویس">2. دپلوی سرویس</h4>
+<p>ابتدا روی سرور این دستور رو وارد کنید تا ریپوزیتوری کلون بشه:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>git clone https://github.com/JulyWitch/dns-forwarder.git</span></span></code></pre>
+<p>حالا آیپی سرور مجازی خودتون رو پیدا کنید و کپی کنید، اگه ندارید میتونید از طریق ترمینال با دستور زیر پرینتش کنید.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>curl https://ifconfig.co</span></span></code></pre>
+<p>حالا باید فایل <code>dnsmasq/proxy.conf.template</code> رو تغییر بدید و آدرس سرور خودتون رو داخلش بزارید، در نهایت هم اسمش رو به <code>proxy.conf</code> تغییر بدید.
+با دستور زیر میتونید این کار رو انجام بدید یا اینکه دستی با تکست ادیتور وارد فایل <code>dnsmasq/proxy.conf.template</code> بشید ایپی رو جایگزین کنید و بعد اسم فایل رو به <code>proxy.conf</code> تغییر بدید.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>VPS_IP=آیپی-سرور-شما envsubst &#x3C; dnsmasq/proxy.conf.template > dnsmasq/proxy.conf</span></span></code></pre>
+<p>کانفیگ انجام شد، با دستور زیر پروژه رو دپلوی کنید:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>docker compose up -d</span></span></code></pre>
+<h4 id="3-تست-dns">3. تست DNS</h4>
+<p>من اینجا برای لینوکس و مکینتاش می‌نویسم،
+با ویرایشگر متن دلخواهتون فایل زیر رو باز کنید</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>/etc/resolv.conf</span></span></code></pre>
+<p>آیپی سرور رو توی خط زیر جایگزین کنید و به بالای فایل اضافه کنید</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>nameserver ${VPS_IP}</span></span></code></pre>
+<p>حالا برای اینکه ببینیم اتصال به درستی برقرار شده از دستور زیر استفاده کنید</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>dig docker.io</span></span></code></pre>
+<p>باید توی خروجی این دستور آیپی سرور خودتون رو هم ببینید که بهش وصل شده. اگه میبینید پس تمام و میتونید از این DNS استفاده کنید.</p>
+<h3 id="نگهداری-مدیریت-و-عیبیابی">نگهداری، مدیریت و عیب‌یابی</h3>
+<p><strong>چطور میتونیم دامنه جدید اضافه کنیم؟</strong>
+برای اینکه یه دامنه جدید به سرویس اضافه کنید باید طبق فرمتی که توی فایل <code>dnsmasq/proxy.conf</code> تعریف شده، دامنه جدید رو اضافه کنید.</p>
+<p><strong>سرویس براتون کار نمیکنه</strong>
+به ترتیب این موارد رو بررسی کنید:</p>
+<ul>
+<li>توی سرور مجازی وارد پوشه داکر بشید و دستور <code>docker compose logs</code> رو وارد کنید تا اگه سرویس به خطا خورده متوجه بشید.</li>
+<li>فایل <code>etc/resolv.conf/</code> سیستم خودتون: ممکنه از یه سرویسی مثل unbound استفاده میکردید که این فایل رو override میکنه</li>
+<li>فایل <code>dnsmasq/proxy.conf</code> روی سرور مجازی: چک کنید که فرمت فایل درست هست یا نه؟ باید شبیه به این باشه:</li>
+</ul>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>address=/.docker.com/1.2.3.4</span></span></code></pre></div><section class="mt-16 border-t border-line pt-8" aria-labelledby="comments" data-pagefind-ignore><h2 id="comments" class="mb-6 text-2xl">دیدگاه‌ها</h2><div class="giscus" data-term="posts/bypass-sanctions/"></div><script>(function(){const GISCUS = {"repo":"julywitch/discussions","repoId":"R_kgDOMx4hQA","category":"Q&A","categoryId":"DIC_kwDOMx4hQM4CifC3"};
+const lang = "fa";
+const term = "posts/bypass-sanctions/";
+
+  const s = document.createElement('script');
+  s.src = 'https://giscus.app/client.js';
+  s.async = true;
+  s.crossOrigin = 'anonymous';
+  Object.assign(s.dataset, {
+    repo: GISCUS.repo, repoId: GISCUS.repoId, category: GISCUS.category, categoryId: GISCUS.categoryId,
+    mapping: 'specific', term, strict: '0', reactionsEnabled: '1', emitMetadata: '0',
+    inputPosition: 'top', lang, loading: 'lazy', theme: document.documentElement.dataset.theme,
+  });
+  document.querySelector('.giscus').after(s);
+})();</script></section></article></main><footer class="mt-28 border-t border-line font-mono text-sm"><div class="wrap flex flex-col gap-4 py-8 md:flex-row md:items-center md:justify-between"><ul class="flex flex-wrap gap-x-6" aria-label="ارتباط"><li><a href="mailto:sajad.abdollahi1380@gmail.com" class="tap" rel="me">ایمیل</a></li><li><a href="https://t.me/julywitch" class="tap" rel="me">تلگرام</a></li><li><a href="https://github.com/JulyWitch" class="tap" rel="me">GitHub</a></li><li><a href="https://www.linkedin.com/in/sajad-abdollahi-viracode/" class="tap" rel="me">LinkedIn</a></li><li><a href="https://stackoverflow.com/users/13547175/sajad-abdollahi" class="tap" rel="me">Stack Overflow</a></li></ul><ul class="flex flex-wrap gap-x-6 text-muted"><li><a href="/fa/about/" class="tap">درباره من</a></li><li><a href="/fa/rss.xml" class="tap">خوراک RSS</a></li></ul></div></footer></body></html><script>(function(){const copy = "کپی";
+const copied = "کپی شد";
+
+  document.querySelectorAll('.prose pre').forEach((pre) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'code-wrap';
+    pre.before(wrap);
+    wrap.append(pre);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy';
+    button.textContent = copy;
+    button.setAttribute('aria-live', 'polite');
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(pre.querySelector('code').textContent.replace(/\n$/, ''));
+      button.textContent = copied;
+      setTimeout(() => (button.textContent = copy), 2000);
+    });
+    wrap.append(button);
+  });
+})();</script>
