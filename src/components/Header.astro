@@ -1,5 +1,6 @@
 ---
 import { path, ui, type Lang } from '../i18n/ui';
+import Mark from './Mark.astro';
 interface Props { lang: Lang; page: string; switchHref: string }
 const { lang, page, switchHref } = Astro.props;
 const t = ui[lang];
@@ -13,7 +14,7 @@ const links = [
 
 <header class="sticky top-0 z-40 border-b border-line bg-bg/75 backdrop-blur-md">
   <div class="wrap flex h-16 items-center gap-2 sm:gap-5">
-    <a href={path(lang)} class="tap me-auto min-w-0 font-semibold leading-tight max-[420px]:text-sm">{t.name}</a>
+    <a href={path(lang)} class="tap me-auto" aria-label={t.name}><Mark /></a>
     <nav aria-label={t.menu} class="hidden items-center gap-6 font-mono text-sm text-muted md:flex">
       {links.map((l) => <a href={l.href} class="tap aria-[current=page]:text-link" aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
     </nav>

@@ -9,7 +9,7 @@ const t = ui[lang];
 const tags = await getTags(lang);
 ---
 
-<Base lang={lang} page="tags/" title={t.tags}>
+<Base lang={lang} page="tags/" title={t.tags} description={t.tagsDescription}>
   <div class="wrap max-w-4xl! pt-14">
     <h1 class="mb-8 text-4xl md:text-5xl">{t.tags}</h1>
     <ul class="flex flex-wrap gap-3">

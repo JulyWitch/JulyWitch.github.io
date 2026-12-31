@@ -7,7 +7,7 @@ const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 ---
 
-<Base lang={lang} page="search/" title={t.search}>
+<Base lang={lang} page="search/" title={t.search} description={t.searchDescription}>
   <div class="wrap max-w-3xl! pt-14">
     <h1 class="mb-8 text-4xl md:text-5xl">{t.search}</h1>
     <label for="q" class="mb-2 block font-semibold">{t.searchLabel}</label>

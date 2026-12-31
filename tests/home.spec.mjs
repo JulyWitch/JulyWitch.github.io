@@ -2,7 +2,7 @@ import { test, expect } from './helpers.mjs';
 
 test('hero states what is built, shows the photo and offers a call', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('I build mobile and web apps that ship fast.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('I build apps that ship fast.');
   await expect(page.getByText('Software engineer for teams that need Flutter, React Native or Next.js, with AI built in.')).toBeVisible();
   await expect(page.locator('[data-section="hero"]').getByAltText('Portrait of Sajad Abdollahi')).toBeVisible();
   await expect(page.locator('header').getByRole('link', { name: 'Book a call' })).toBeInViewport();
@@ -17,7 +17,7 @@ test('sections come in the agreed order, then the footer', async ({ page }) => {
   const order = await page.$$eval('main > section', (els) => els.map((el) => el.dataset.section || el.id));
   expect(order).toEqual(['hero', 'projects', 'services', 'how', 'posts', 'book']);
   await expect(page.locator('main + footer')).toBeVisible();
-  await expect(page.locator('[data-section="services"] h3')).toHaveText(['Mobile apps', 'Web apps and landing pages', 'AI features']);
+  await expect(page.locator('[data-section="services"] h3')).toHaveText(['Apps', 'Backend', 'AI features']);
   await expect(page.locator('[data-section="how"] ol > li')).toHaveCount(3);
 });
 

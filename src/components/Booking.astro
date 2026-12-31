@@ -1,5 +1,6 @@
 ---
 import { BOOKING_URL, CONTACT } from '../config';
+import { external } from '../lib/external.mjs';
 import { ui, type Lang } from '../i18n/ui';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
@@ -14,7 +15,7 @@ const t = ui[lang];
       <p class="mt-10 text-muted">{t.bookFallback}</p>
       <ul class="flex flex-col">
         <li><a href={`mailto:${CONTACT.email}`} class="tap link break-all"><bdi>{CONTACT.email}</bdi></a></li>
-        <li><a href={CONTACT.telegram} class="tap link">{t.telegram}</a></li>
+        <li><a href={CONTACT.telegram} {...external(CONTACT.telegram)} class="tap link">{t.telegram}</a></li>
       </ul>
     </div>
     <iframe src={BOOKING_URL} title={t.bookFrame} loading="lazy" class="h-[40rem] w-full rounded-2xl border-0 bg-white"></iframe>

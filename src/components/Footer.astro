@@ -10,12 +10,13 @@ const contacts = [
   { href: CONTACT.linkedin, label: 'LinkedIn' },
   { href: CONTACT.stackoverflow, label: 'Stack Overflow' },
 ];
+import { external } from '../lib/external.mjs';
 ---
 
 <footer class="mt-28 border-t border-line font-mono text-sm">
   <div class="wrap flex flex-col gap-4 py-8 md:flex-row md:items-center md:justify-between">
     <ul class="flex flex-wrap gap-x-6" aria-label={t.contact}>
-      {contacts.map((c) => <li><a href={c.href} class="tap" rel="me">{c.label}</a></li>)}
+      {contacts.map((c) => <li><a href={c.href} target={external(c.href).target} class="tap" rel="me">{c.label}</a></li>)}
     </ul>
     <ul class="flex flex-wrap gap-x-6 text-muted">
       <li><a href={path(lang, 'about/')} class="tap">{t.about}</a></li>

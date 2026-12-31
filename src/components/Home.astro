@@ -16,9 +16,9 @@ const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const posts = (await getPosts(lang)).slice(0, 3);
 const spans = ['s4', 's2', 's2', 's2', 's2'];
-// The last words of the headline carry the colour.
-const words = t.heroTitle.split(' ');
-const [lead, tail] = [words.slice(0, -2).join(' '), words.slice(-2).join(' ')];
+// The end of the headline carries the colour and is retyped in turn.
+const tail = t.heroWords[0];
+const lead = t.heroTitle.slice(0, -tail.length).trim();
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -38,7 +38,8 @@ const jsonLd = {
           <Image src={photo} alt={t.photoAlt} widths={[88, 176]} sizes="44px" loading="eager" />
           <span>{t.name} · {t.role}</span>
         </p>
-        <h1 id="hero-title">{lead} <em>{tail}</em></h1>
+        {/* Screen readers get the one steady sentence, not the typing. */}
+        <h1 id="hero-title" aria-label={t.heroTitle}>{lead} <em class="typed" data-words={JSON.stringify(t.heroWords)}>{tail}</em></h1>
         <p class="hero__lead">{t.heroSub}</p>
         <p class="flex flex-wrap gap-3">
           <a href="#book" class="btn btn-primary" data-book>{t.book}</a>
@@ -102,6 +103,31 @@ const jsonLd = {
 
   <Booking lang={lang} />
 </Base>
+
+<script>
+  // The end of the headline is deleted and retyped. Hovering it holds the current words.
+  const typed = document.querySelector<HTMLElement>('.typed');
+  if (typed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const words: string[] = JSON.parse(typed.dataset.words!);
+    let word = 0, length = words[0].length, deleting = true;
+    const step = () => {
+      if (typed.matches(':hover')) return void setTimeout(step, 300);
+      length += deleting ? -1 : 1;
+      typed.textContent = words[word].slice(0, length) || '\u200b';
+      let wait = deleting ? 45 : 85;
+      if (deleting && length === 0) {
+        deleting = false;
+        word = (word + 1) % words.length;
+        wait = 250;
+      } else if (!deleting && length === words[word].length) {
+        deleting = true;
+        wait = 2200;
+      }
+      setTimeout(step, wait);
+    };
+    setTimeout(step, 2500);
+  }
+</script>
 
 <script>
   // A warm glow follows the pointer over each card.

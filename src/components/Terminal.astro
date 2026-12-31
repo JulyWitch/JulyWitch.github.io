@@ -6,7 +6,7 @@ import { projects } from '../lib/projects';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const answers = {
-  whoami: [t.name, t.heroTitle],
+  whoami: [t.name],
   stack: t.services.map((s) => `${s.title}: ${s.stack}`),
   help: [t.terminalHelp],
 };
@@ -17,11 +17,13 @@ const data = { answers, links, book: { href: BOOKING_URL, label: t.book }, unkno
 <div class="term" role="group" aria-label={t.terminal} data-terminal={JSON.stringify(data)}>
   <div class="term__bar" dir="ltr" aria-hidden="true"><i></i><i></i><i></i><span>sajad@web: ~</span></div>
   <div class="term__out" aria-live="polite" tabindex="0"></div>
-  <div class="term__cmds" dir="ltr">{['whoami', 'ls projects', 'stack', 'book'].map((c) => <button type="button">{c}</button>)}</div>
+  <div class="term__cmds" dir="ltr">{['whoami', 'ls open-source', 'stack', 'book'].map((c) => <button type="button">{c}</button>)}</div>
   <form class="term__ask" dir="ltr"><span aria-hidden="true">❯</span><input aria-label={t.terminal} placeholder={t.terminalHint} autocomplete="off" autocapitalize="off" spellcheck="false" /></form>
 </div>
 
 <script>
+  import { external } from '../lib/external.mjs';
+
   const term = document.querySelector<HTMLElement>('[data-terminal]');
   if (term) {
     const { answers, links, book, unknown } = JSON.parse(term.dataset.terminal!);
@@ -34,14 +36,14 @@ const data = { answers, links, book: { href: BOOKING_URL, label: t.book }, unkno
       el.append(...nodes);
       out.append(el);
     };
-    const anchor = (href: string, text: string) => Object.assign(document.createElement('a'), { href, textContent: text });
+    const anchor = (href: string, text: string) => Object.assign(document.createElement('a'), { href, textContent: text, ...external(href) });
     const run = (value: string) => {
       const command = value.trim().toLowerCase();
       if (!command) return;
       if (command === 'clear') return out.replaceChildren();
       line('term__cmd', `❯ ${command}`);
       out.lastElementChild!.setAttribute('dir', 'ltr');
-      if (command === 'ls projects' || command === 'ls') {
+      if (['ls open-source', 'ls projects', 'ls'].includes(command)) {
         for (const project of links) line('', anchor(project.href, `${project.name}/`));
       } else if (command === 'book') line('', anchor(book.href, book.label));
       else if (Object.hasOwn(answers, command)) for (const text of answers[command]) line('', text);
@@ -49,7 +51,7 @@ const data = { answers, links, book: { href: BOOKING_URL, label: t.book }, unkno
       out.scrollTop = out.scrollHeight;
     };
     run('whoami');
-    run('ls projects');
+    run('ls open-source');
     term.querySelectorAll('.term__cmds button').forEach((b) => b.addEventListener('click', () => run(b.textContent!)));
     term.querySelector('form')!.addEventListener('submit', (e) => {
       e.preventDefault();

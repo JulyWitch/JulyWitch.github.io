@@ -17,7 +17,7 @@ I built this blog to share what I learn along the way, and because I needed a pl
 
 On the third point: if you split discovered knowledge into three parts, you get something like this:
 
-![Three nested circles of knowledge: what you know, what you know you don't know, and what you don't know exists](/images/knowledge-circles.svg)
+![Three nested circles of knowledge: what you know, what you know you don't know, and what you don't know exists](/images/knowledge-circles.en.svg)
 
 I like to write about the bigger circle, knowledge many people may never have heard of. It can be the spark that introduces them to new things and leads them to bigger work.
 

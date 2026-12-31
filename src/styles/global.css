@@ -33,7 +33,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   body { background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.65; overflow-wrap: break-word; }
   :lang(fa) body { line-height: 1.9; }
   h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }

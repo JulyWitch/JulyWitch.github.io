@@ -1,6 +1,7 @@
 import { visit } from 'unist-util-visit';
 import sharp from 'sharp';
 import { join } from 'node:path';
+import { external } from './external.mjs';
 
 const SHORTCODE = /^\{\{<\s*figure\s+(.*?)\s*>\}\}$/;
 
@@ -34,5 +35,14 @@ export function rehypeImages() {
         }
       }),
     );
+  };
+}
+
+/** Links in Posts and pages that leave the site open in a new tab. */
+export function rehypeExternalLinks() {
+  return (tree) => {
+    visit(tree, 'element', (node) => {
+      if (node.tagName === 'a') Object.assign(node.properties, external(String(node.properties.href)));
+    });
   };
 }

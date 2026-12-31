@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { ui, type Lang } from '../i18n/ui';
+import { external } from '../lib/external.mjs';
 import { formatNumber } from '../lib/posts';
 import type { Project } from '../lib/projects';
 
@@ -13,11 +14,11 @@ const { shot } = project;
 ---
 
 <article class:list={['card', 'project', cls]} data-project={project.name}>
-  <h3 dir="ltr"><a href={project.href} class="stretch" data-primary>{project.name}</a></h3>
+  <h3 dir="ltr"><a href={project.href} {...external(project.href)} class="stretch" data-primary>{project.name}</a></h3>
   <p class="muted">{project.description[lang]}</p>
   <p class="links">
-    <a href={project.href} class="link">{where}<span class="sr-only">: {project.name}</span></a>
-    {project.destination !== 'GitHub' && <a href={`https://github.com/${project.repo}`} class="link">GitHub<span class="sr-only">: {project.name}</span></a>}
+    <a href={project.href} {...external(project.href)} class="link">{where}<span class="sr-only">: {project.name}</span></a>
+    {project.destination !== 'GitHub' && <a href={`https://github.com/${project.repo}`} {...external(`https://github.com/${project.repo}`)} class="link">GitHub<span class="sr-only">: {project.name}</span></a>}
   </p>
   <p class="meta">
     <span dir="ltr">{project.stack}</span>
